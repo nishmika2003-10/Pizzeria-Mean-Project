@@ -1,0 +1,78 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Shopping Cart</h2>
+
+  <div class="row">
+    <div class="col-lg-8">
+      <div *ngIf="items.length === 0" class="alert alert-warning">
+        Cart is empty
+      </div>
+
+      <div class="card mb-3 p-3" *ngFor="let item of items">
+        <div class="row align-items-center">
+
+          <div class="col-3 text-center">
+            <img [src]="item.image" class="img-fluid" style="max-width: 90px;">
+          </div>
+
+          <div class="col-6">
+            <h5>{{ item.name }}</h5>
+
+            <div class="d-flex align-items-center gap-2">
+              <button class="btn btn-outline-secondary btn-sm" (click)="decreaseQty(item)">−</button>
+              <input type="text" [value]="item.qty" readonly class="text-center form-control form-control-sm" style="width: 50px;">
+              <button class="btn btn-outline-secondary btn-sm" (click)="increaseQty(item)">+</button>
+              <span class="ms-3 fw-bold">₹{{ item.total }}</span>
+            </div>
+
+            <div *ngIf="item.ingredients?.length" class="mt-2">
+              <label class="small">Ingredients</label>
+              <select class="form-select form-select-sm">
+                <option *ngFor="let ing of item.ingredients">
+                  {{ ing.iname }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-3 text-end">
+            <button class="btn btn-outline-danger btn-sm" (click)="remove(item)">
+              Remove
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+
+      <div class="card p-4 shadow-sm sticky-top">
+        <h5 class="mb-3">Price Details</h5>
+
+        <div class="d-flex justify-content-between mb-2">
+          <span>Pizza Total</span>
+          <span>₹{{ pizzaTotal.toFixed(2) }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between mb-2">
+          <span>Ingredients</span>
+          <span>₹{{ ingredientsTotal.toFixed(2) }}</span>
+        </div>
+
+        <hr>
+
+        <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+          <span>Total</span>
+          <span>₹{{ total.toFixed(2) }}</span>
+        </div>
+
+        <button class="btn btn-success w-100 mb-2" routerLink="/checkout">Checkout</button>
+        <button class="btn btn-outline-secondary w-100" (click)="clearCart()">
+          Clear Cart
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>

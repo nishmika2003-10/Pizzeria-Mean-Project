@@ -1,0 +1,36 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-6 mb-4" *ngFor="let p of pizzas">
+      <div class="pizza-card">
+        <div class="row">
+
+          <div class="col-7">
+            <h5>
+              {{ p.name | titlecase }}
+              <span [ngClass]="p.type === 'veg' ? 'veg' : 'nonveg'" class="type-box"></span>
+            </h5>
+
+            <p class="desc">{{ p.description }}</p>
+            <p><b>Ingredients:</b> {{ getIngredients(p) }}</p>
+            <p><b>Toppings:</b> {{ getToppings(p) }}</p>
+            <h6 class="price">₹{{ p.price }}</h6>
+          </div>
+
+          <div class="col-5 text-center">
+            <img [src]="p.image" class="pizza-img" />
+
+           <button
+  class="btn mt-2"
+  (click)="addToCart(p)"
+  [ngClass]="isInCart(p) ? 'btn-danger' : 'btn-warning'"
+  style="width: 140px; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
+  {{ isInCart(p) ? 'Remove' : 'Add to Cart' }}
+</button>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
